@@ -6,39 +6,44 @@
 <title>ForgeWall — GM wall on LitVM LiteForge</title>
 <meta name="description" content="Leave one GM a day on the LitVM LiteForge testnet. Streaks tracked on-chain.">
 <style>
-  :root { color-scheme: dark; }
+  :root { color-scheme: dark; --bg:#071224; --panel:#0d1f3c; --panel2:#0a1930;
+          --line:#1e3a66; --blue:#345d9d; --sky:#5b9bd5; --silver:#d7dee8;
+          --muted:#93a7c4; }
   * { box-sizing: border-box; }
   body { margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-         background:#0b1c22; color:#e8f4f6; }
+         background: radial-gradient(900px 500px at 50% -10%, #12305e 0%, var(--bg) 60%);
+         color:var(--silver); min-height:100vh; }
   main { max-width: 760px; margin: 0 auto; padding: 32px 18px 64px; }
-  h1 { font-size: 2.2rem; margin: 0 0 6px; }
-  .sub { color:#9fc3cb; margin: 0 0 18px; }
-  .badge { display:inline-block; border:1px solid #2b5563; border-radius:999px;
-           padding:4px 12px; font-size:.78rem; letter-spacing:.06em; color:#9fc3cb; }
+  h1 { font-size: 2.2rem; margin: 0 0 6px; color:#fff; }
+  h1 .ltc { color:var(--sky); }
+  .sub { color:var(--muted); margin: 0 0 18px; }
+  .badge { display:inline-block; border:1px solid var(--line); border-radius:999px;
+           padding:4px 12px; font-size:.78rem; letter-spacing:.06em; color:var(--sky);
+           background:rgba(52,93,157,.18); }
   .stats { display:grid; grid-template-columns: repeat(auto-fit,minmax(150px,1fr));
            gap:12px; margin:22px 0; }
-  .card { background:#102a33; border:1px solid #1e4553; border-radius:14px; padding:16px; }
-  .card .label { font-size:.72rem; letter-spacing:.08em; color:#9fc3cb; text-transform:uppercase; }
-  .card .value { font-size:1.8rem; font-weight:700; margin-top:4px; }
-  button { background:#2dd4bf; color:#06231f; border:0; border-radius:10px;
-           padding:12px 20px; font-weight:700; font-size:1rem; cursor:pointer; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:16px; }
+  .card .label { font-size:.72rem; letter-spacing:.08em; color:var(--muted); text-transform:uppercase; }
+  .card .value { font-size:1.8rem; font-weight:700; margin-top:4px; color:#fff; }
+  button { background:linear-gradient(135deg,var(--sky),var(--blue)); color:#fff; border:0;
+           border-radius:10px; padding:12px 20px; font-weight:700; font-size:1rem; cursor:pointer; }
   button:disabled { opacity:.45; cursor:not-allowed; }
-  button.ghost { background:transparent; color:#2dd4bf; border:1px solid #2dd4bf; }
-  input { width:100%; padding:12px; border-radius:10px; border:1px solid #2b5563;
-          background:#0e242d; color:#e8f4f6; font-size:1rem; margin:10px 0; }
+  button.ghost { background:transparent; color:var(--sky); border:1px solid var(--sky); }
+  input { width:100%; padding:12px; border-radius:10px; border:1px solid var(--line);
+          background:var(--panel2); color:var(--silver); font-size:1rem; margin:10px 0; }
   .row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
-  .muted { color:#9fc3cb; font-size:.9rem; }
-  a { color:#2dd4bf; }
+  .muted { color:var(--muted); font-size:.9rem; }
+  a { color:var(--sky); }
   ul { list-style:none; padding:0; }
-  li { background:#102a33; border:1px solid #1e4553; border-radius:12px;
+  li { background:var(--panel); border:1px solid var(--line); border-radius:12px;
        padding:12px 14px; margin-bottom:10px; word-break:break-word; }
-  li .who { color:#9fc3cb; font-size:.82rem; }
-  footer { margin-top:36px; color:#7fa6b0; font-size:.85rem; }
+  li .who { color:var(--muted); font-size:.82rem; }
+  footer { margin-top:36px; color:var(--muted); font-size:.85rem; }
 </style>
 </head>
 <body>
 <main>
-  <h1>🔥 ForgeWall</h1>
+  <h1><span class="ltc">Ł</span> ForgeWall</h1>
   <p class="sub">Leave one GM a day on the LitVM LiteForge testnet. Your streak lives on-chain.</p>
   <span class="badge">LITEFORGE TESTNET · CHAIN 4441 · zkLTC</span>
 
